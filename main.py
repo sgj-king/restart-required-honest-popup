@@ -35,8 +35,10 @@ def main() -> None:
             f"{MAX_ENTRY_LENGTH} character limit"
         )
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    # Gate requires the entry to be a single line of 1-199 characters;
+    # write it with a trailing newline so the file ends cleanly.
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(text)
+        f.write(text + "\n")
     print(f"Wrote {len(text)} characters to {OUTPUT_PATH}")
     print(text)
 
